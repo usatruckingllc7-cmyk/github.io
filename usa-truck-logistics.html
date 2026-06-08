@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USA Truck Logistics LLC — Moving America Forward</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #9B0B22;
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --steel: #1E3A5F;
+    --silver: #A8B8C8;
+    --white: #F5F7FA;
+    --gold: #D4A017;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem;
+    height: 72px;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--red);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--red);
+    clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1rem;
+    color: #fff; letter-spacing: 0.05em;
+    padding-right: 6px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 1.15rem;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .logo-text span { color: var(--red); }
+
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--silver);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--white); }
+
+  .btn {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.9rem;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    padding: 10px 24px;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer; border: none;
+  }
+  .btn:hover { background: var(--red-dark); transform: translateX(2px); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--red);
+    clip-path: none;
+    color: var(--red);
+  }
+  .btn-outline:hover { background: var(--red); color: #fff; transform: none; }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding-top: 72px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(10,22,40,0.97) 40%, rgba(200,16,46,0.12) 100%),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 61px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 61px
+      );
+  }
+
+  /* Road lines */
+  .road-lines {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 180px;
+    overflow: hidden; pointer-events: none;
+  }
+  .road-lines::before {
+    content: '';
+    position: absolute; bottom: 0; left: -100%;
+    width: 300%; height: 4px;
+    background: repeating-linear-gradient(90deg, var(--red) 0, var(--red) 60px, transparent 60px, transparent 120px);
+    animation: roadScroll 3s linear infinite;
+  }
+
+  @keyframes roadScroll {
+    to { transform: translateX(33.33%); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 0 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 0.85rem;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 2px;
+    background: var(--red);
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.93;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+  h1 .accent { color: var(--red); display: block; }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--silver);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .hero-stats {
+    display: flex; flex-direction: column; gap: 2rem;
+    justify-content: center;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--red);
+    padding: 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideIn 0.6s ease both;
+  }
+  .stat-card:nth-child(2) { animation-delay: 0.1s; }
+  .stat-card:nth-child(3) { animation-delay: 0.2s; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 3rem;
+    line-height: 1; color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .stat-num span { color: var(--red); }
+  .stat-label {
+    font-size: 0.85rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--silver);
+    margin-top: 4px;
+  }
+
+  /* ─── TRUCK SVG ─── */
+  .truck-wrap {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .truck-svg { width: 100%; max-width: 520px; filter: drop-shadow(0 20px 60px rgba(200,16,46,0.3)); }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 7rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.8rem;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    color: var(--red); margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: clamp(2.2rem, 4vw, 3.5rem);
+    text-transform: uppercase; line-height: 1;
+    letter-spacing: -0.01em; margin-bottom: 1.25rem;
+  }
+  .lead { font-size: 1.05rem; color: var(--silver); line-height: 1.7; max-width: 540px; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--navy-mid); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .service-card {
+    background: var(--navy-mid);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .service-card:hover { background: var(--steel); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: rgba(200,16,46,0.12);
+    border: 1px solid rgba(200,16,46,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.3rem;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
+  }
+  .service-card p { font-size: 0.92rem; line-height: 1.7; color: var(--silver); }
+
+  /* ─── WHY US ─── */
+  #why {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; margin-top: 4rem;
+  }
+
+  .features-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .feature-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    background: rgba(255,255,255,0.02);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .feature-item:hover {
+    border-color: rgba(200,16,46,0.4);
+    background: rgba(200,16,46,0.04);
+  }
+  .feature-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 2rem;
+    color: rgba(200,16,46,0.25);
+    line-height: 1; min-width: 40px;
+  }
+  .feature-body h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+  .feature-body p { font-size: 0.9rem; color: var(--silver); line-height: 1.6; }
+
+  /* Map visual */
+  .map-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-bg {
+    width: 100%; aspect-ratio: 4/3;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(200,16,46,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 60%, rgba(30,58,95,0.8) 0%, transparent 60%);
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* USA outline SVG embedded */
+  .map-usa { width: 90%; opacity: 0.18; }
+
+  .route-dot {
+    position: absolute;
+    width: 10px; height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(200,16,46,0.3);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(200,16,46,0.3); }
+    50% { box-shadow: 0 0 0 10px rgba(200,16,46,0.1); }
+  }
+
+  /* ─── COVERAGE STRIPE ─── */
+  .coverage-stripe {
+    background: var(--red);
+    padding: 3rem 0;
+    overflow: hidden;
+  }
+  .stripe-inner {
+    display: flex; gap: 4rem; align-items: center;
+    animation: stripeScroll 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  @keyframes stripeScroll {
+    to { transform: translateX(-50%); }
+  }
+  .stripe-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    display: flex; align-items: center; gap: 1.5rem;
+    flex-shrink: 0;
+  }
+  .stripe-sep { font-size: 1.4rem; opacity: 0.5; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--navy); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: start; margin-top: 4rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-item {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 46px; height: 46px; flex-shrink: 0;
+    background: rgba(200,16,46,0.1);
+    border: 1px solid rgba(200,16,46,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .contact-item-body { display: flex; flex-direction: column; gap: 2px; }
+  .contact-item-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--silver);
+  }
+  .contact-item-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 1.15rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .contact-item-val:hover { color: var(--red); }
+
+  /* Form */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 0.78rem;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--silver);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    border-radius: 0;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(168,184,200,0.4); }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--red);
+    background: rgba(200,16,46,0.04);
+  }
+  .form-textarea { resize: vertical; min-height: 110px; }
+  .form-select option { background: var(--navy-mid); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060F1C;
+    border-top: 2px solid var(--red);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-copy {
+    font-size: 0.85rem; color: rgba(168,184,200,0.6);
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.82rem; color: rgba(168,184,200,0.5);
+    text-decoration: none;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    header { padding: 0 1.5rem; }
+    nav { display: none; }
+    .hero-content, .why-grid, .contact-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 4rem 0; }
+    .truck-wrap { display: none; }
+    .hero-stats { flex-direction: row; flex-wrap: wrap; }
+    .stat-card { flex: 1; min-width: 140px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-icon">USA</div>
+    <div class="logo-text">Truck Logistics <span>LLC</span></div>
+  </a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="tel:+12135230563" class="btn">📞 Call Now</a>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="road-lines"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">Nationwide Freight Solutions</div>
+      <h1>Moving America <span class="accent">Forward.</span></h1>
+      <p class="hero-sub">USA Truck Logistics LLC delivers reliable, on-time freight solutions across all 48 contiguous states. Full truckload, LTL, refrigerated, and flatbed — we've got your cargo covered.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn">Get a Free Quote</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">15<span>+</span></div>
+          <div class="stat-label">Years in Operation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">48</div>
+          <div class="stat-label">States Covered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">99<span>%</span></div>
+          <div class="stat-label">On-Time Delivery Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE STRIPE -->
+<div class="coverage-stripe">
+  <div class="stripe-inner" id="stripeInner">
+    <div class="stripe-item">Full Truckload (FTL) <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Less-Than-Truckload (LTL) <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Refrigerated Freight <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Flatbed & Oversized <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Expedited Shipping <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Hazmat Certified <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">48-State Coverage <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">24/7 Dispatch <span class="stripe-sep">★</span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="stripe-item">Full Truckload (FTL) <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Less-Than-Truckload (LTL) <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Refrigerated Freight <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Flatbed & Oversized <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Expedited Shipping <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">Hazmat Certified <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">48-State Coverage <span class="stripe-sep">★</span></div>
+    <div class="stripe-item">24/7 Dispatch <span class="stripe-sep">★</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">What We Do</div>
+    <h2>Freight Services Built for Business</h2>
+    <p class="lead">From coast to coast, we move everything from pallets to heavy machinery with precision and care.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🚛</div>
+        <h3>Full Truckload (FTL)</h3>
+        <p>Dedicated trucks for large shipments that fill an entire trailer. Maximum efficiency, direct routes, and the fastest delivery times for high-volume freight.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>LTL Freight</h3>
+        <p>Share trailer space and reduce costs for smaller loads. Our LTL network ensures competitive rates without sacrificing reliability or transit times.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">❄️</div>
+        <h3>Refrigerated Transport</h3>
+        <p>Temperature-controlled trailers for perishables, pharmaceuticals, and sensitive cargo. We maintain cold-chain integrity from pickup to final delivery.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>Flatbed & Heavy Haul</h3>
+        <p>Specialized equipment for oversized and overweight loads. Construction materials, industrial machinery, and project cargo handled by certified experts.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Expedited Shipping</h3>
+        <p>When time is critical, our expedited service guarantees same-day and next-day pickup with team driving for non-stop cross-country delivery.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏭</div>
+        <h3>Warehousing & Distribution</h3>
+        <p>Short- and long-term storage solutions with cross-docking capabilities. Seamlessly integrate warehousing into your supply chain strategy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <div class="section-label">Why Choose Us</div>
+        <h2>The USA Truck Advantage</h2>
+        <p class="lead" style="margin-bottom: 2.5rem;">We combine advanced logistics technology with experienced drivers and a customer-first approach that keeps your supply chain running smoothly.</p>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-num">01</div>
+            <div class="feature-body">
+              <h4>Real-Time GPS Tracking</h4>
+              <p>Monitor your shipment 24/7 through our online portal. Know exactly where your freight is at every moment.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">02</div>
+            <div class="feature-body">
+              <h4>Experienced Drivers</h4>
+              <p>All drivers are CDL-certified with an average of 8+ years experience. Safety-first culture, background-checked professionals.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">03</div>
+            <div class="feature-body">
+              <h4>Fully Insured Cargo</h4>
+              <p>Every load is fully insured against damage or loss. Certificates of insurance provided on every shipment, no exceptions.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">04</div>
+            <div class="feature-body">
+              <h4>24/7 Support Dispatch</h4>
+              <p>Our operations team is available around the clock. A real person answers every call — no bots, no hold queues.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-visual">
+        <div class="map-bg">
+          <!-- Simple USA outline SVG -->
+          <svg class="map-usa" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="rgba(168,184,200,0.9)" stroke-width="2">
+            <path d="M80,120 L100,100 L160,95 L200,80 L260,75 L320,70 L380,68 L440,70 L500,72 L560,75 L600,85 L630,90 L650,100 L660,120 L670,150 L680,200 L685,240 L680,280 L670,310 L660,330 L640,345 L610,355 L590,360 L570,355 L560,340 L540,335 L520,340 L505,355 L500,375 L490,395 L475,400 L460,390 L450,375 L440,360 L420,355 L400,360 L380,370 L370,390 L360,405 L340,410 L320,400 L305,380 L300,360 L290,345 L270,340 L255,350 L240,365 L220,370 L200,360 L180,345 L160,335 L140,320 L120,300 L100,275 L85,250 L75,220 L70,190 L72,160 L80,120Z"/>
+            <!-- Florida -->
+            <path d="M540,340 L555,370 L560,400 L555,430 L545,450 L530,455 L520,445 L515,420 L520,395 L535,365 L540,340Z"/>
+            <!-- Alaska rough -->
+            <path d="M90,380 L120,365 L150,360 L170,365 L175,385 L165,400 L145,408 L120,405 L100,395 L90,380Z"/>
+          </svg>
+          <!-- Route dots -->
+          <div class="route-dot" style="top:30%;left:20%;animation-delay:0s;"></div>
+          <div class="route-dot" style="top:45%;left:50%;animation-delay:0.5s;"></div>
+          <div class="route-dot" style="top:35%;left:75%;animation-delay:1s;"></div>
+          <div class="route-dot" style="top:60%;left:35%;animation-delay:1.5s;"></div>
+          <!-- Connecting lines -->
+          <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 400 300">
+            <line x1="80" y1="90" x2="200" y2="135" stroke="rgba(200,16,46,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="200" y1="135" x2="300" y2="105" stroke="rgba(200,16,46,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="200" y1="135" x2="140" y2="180" stroke="rgba(200,16,46,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2>Request a Free Quote</h2>
+    <p class="lead">Tell us about your shipment and we'll get back to you within 1 business hour with a competitive rate.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-body">
+            <span class="contact-item-label">Call Us Anytime</span>
+            <a href="tel:+12135230563" class="contact-item-val">+1 (213) 523-0563</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-body">
+            <span class="contact-item-label">Email Dispatch</span>
+            <a href="mailto:USAtruckLogisticsllc@outlook.com" class="contact-item-val">USAtruckLogisticsllc@outlook.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-body">
+            <span class="contact-item-label">Headquarters</span>
+            <span class="contact-item-val">Dallas, TX — Nationwide Coverage</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-item-body">
+            <span class="contact-item-label">Dispatch Hours</span>
+            <span class="contact-item-val">24 Hours / 7 Days a Week</span>
+          </div>
+        </div>
+        <div style="margin-top:1rem; padding:1.5rem; background:rgba(200,16,46,0.08); border:1px solid rgba(200,16,46,0.2);">
+          <p style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.5rem;">DOT &amp; MC Licensed</p>
+          <p style="font-size:0.87rem; color:var(--silver); line-height:1.6;">Fully licensed, bonded, and insured. FMCSA compliant. Serving commercial and private shippers across all 48 contiguous states.</p>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" placeholder="(555) 000-0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="you@company.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Origin City / State</label>
+            <input type="text" class="form-input" placeholder="Chicago, IL">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Destination City / State</label>
+            <input type="text" class="form-input" placeholder="Los Angeles, CA">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Type</label>
+          <select class="form-select">
+            <option value="">Select a service…</option>
+            <option>Full Truckload (FTL)</option>
+            <option>Less-Than-Truckload (LTL)</option>
+            <option>Refrigerated Transport</option>
+            <option>Flatbed / Heavy Haul</option>
+            <option>Expedited Shipping</option>
+            <option>Warehousing & Distribution</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cargo Details</label>
+          <textarea class="form-textarea" placeholder="Describe your freight: weight, dimensions, special handling requirements…"></textarea>
+        </div>
+        <button type="submit" class="btn" style="align-self:flex-start; font-size:1rem; padding:14px 32px; clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);">Send Quote Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo" style="margin-bottom:0.5rem;">
+      <div class="logo-icon">USA</div>
+      <div class="logo-text">Truck Logistics <span>LLC</span></div>
+    </div>
+    <p class="footer-copy" style="margin-top:0.5rem;">© 2024 USA Truck Logistics LLC. All rights reserved. DOT & MC Licensed.</p>
+  </div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Safety</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '✓ Quote Request Sent!';
+    btn.style.background = '#1a5c3a';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Quote Request →';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 4000);
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .feature-item, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
